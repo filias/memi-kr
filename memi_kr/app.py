@@ -49,6 +49,13 @@ config = MemiConfig(
     # "know more" button, pinned to the bottom of the screen on phones.
     layout="enriched",
     subtitle="name the sights, food and people of Kraków",
+    # Search and link previews (see memi_engine/seo.py): what Google shows
+    # for the home page and for each category's landing page.
+    description="Free picture quiz about Kraków: name its sights, districts, food, legends and famous people, and learn everyday Polish.",
+    home_title="memi kraków — picture quiz about Kraków",
+    category_title="{category} picture quiz — {title}",
+    category_description="{category}: {count} cards to name from memory. {description}",
+    category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     wikipedia_lang="en",
     favicon_color="#2a5caa",
     # Link-preview image for Slack, WhatsApp, etc. (1200×630, static/og.png).
