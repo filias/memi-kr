@@ -137,7 +137,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -299,7 +299,7 @@ wheels = [
 
 [[package]]
 name = "memi-engine"
-version = "0.12.0"
+version = "0.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flask" },
@@ -307,9 +307,9 @@ dependencies = [
     { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/a1/62331e7f88987aa94821724aebec2a2548f9ab413f53506ce7dc0f4ac92c/memi_engine-0.12.0.tar.gz", hash = "sha256:d5e67aa02c31c705bce1c6d00fceebea0878f684ab446fc0a6215319371b0672", size = 71956, upload-time = "2026-12-19T10:21:19.869Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/2c/e2b4ec76f7151b61bad6737ebd84f132453c1ef31bd8c5b34540dcfe3547/memi_engine-0.12.1.tar.gz", hash = "sha256:978bbe803f52ec49aea144f4579ddc797b429e8bba647b25eef3e661b533e61a", size = 72069, upload-time = "2026-12-19T10:59:08.991Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1e/a1/05309f69e58fa3e40c80faa7a065fd239a044814b06153c6f2f00054fb7f/memi_engine-0.12.0-py3-none-any.whl", hash = "sha256:6c709d40834f2d242b697e8347c2be484f150f98be2618fcf8c2bf6bedfe1928", size = 78462, upload-time = "2026-12-19T10:21:21Z" },
+    { url = "https://files.pythonhosted.org/packages/85/22/dac986881e7ca99d3865a88dd5f116e7e484c8d02ff884b8c41083fc1f08/memi_engine-0.12.1-py3-none-any.whl", hash = "sha256:e38b954c85c5c6b112d7ba20a4ee85e8bde6fd2e751bc91d9f139ef4544eb61a", size = 78592, upload-time = "2026-12-19T10:59:10.585Z" },
 ]
 
 [[package]]
@@ -331,7 +331,7 @@ dev = [
 requires-dist = [
     { name = "flask", specifier = ">=3.0" },
     { name = "gunicorn", specifier = ">=22" },
-    { name = "memi-engine", specifier = ">=0.12.0" },
+    { name = "memi-engine", specifier = ">=0.12.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
 ]
 provides-extras = ["dev"]
