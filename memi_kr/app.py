@@ -21,11 +21,11 @@ _GOATCOUNTER_JS = (
 )
 
 # --------------------------------------------------------------------------- #
-# Home card — Kraków's city limits in its flag (white over blue) above "pick a #
-# category". The engine has no setting for the empty card, so this rides on   #
+# Home card — Kraków's city limits in one colour above "pick a category".      #
+# The engine has no setting for the empty card, so this rides on              #
 # analytics_html (raw HTML at the bottom of every page, after app.js); loading #
 # a category replaces the card's text, so the map goes with it.               #
-# static/flag-map-krakow.svg: the boundary from OpenStreetMap (ODbL).         #
+# static/map-krakow.png: the boundary from OpenStreetMap (ODbL), one colour.  #
 # --------------------------------------------------------------------------- #
 _HOME_CARD_HTML = """
 <style>
@@ -37,7 +37,7 @@ _HOME_CARD_HTML = """
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-krakow.svg" alt="Kraków">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-krakow.png" alt="Kraków">');
     }
 })();
 </script>
@@ -130,8 +130,8 @@ config = MemiConfig(
     """,
     # Injected at the bottom of every page (after the engine's app.js loads).
     analytics_html=_GOATCOUNTER_JS + _HOME_CARD_HTML,
-    # The "all done" card shows the same flag map as the home card.
-    done_html='<img class="home-map" src="/static/flag-map-krakow.svg" alt="Kraków">',
+    # The "all done" card shows the same map as the home card.
+    done_html='<img class="home-map" src="/static/map-krakow.png" alt="Kraków">',
 )
 
 # static/ holds photos for cards with no usable Commons image (Marta's tips).
