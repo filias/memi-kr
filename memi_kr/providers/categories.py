@@ -486,6 +486,7 @@ PEOPLE = {
 class People(WikiImages, CategoryProvider):
     key = "people"
     items = list(PEOPLE)
+    question = "who is it?"
     tag_style = "plain"
 
     def get_tag(self, item):
