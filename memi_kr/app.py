@@ -6,6 +6,7 @@ from flask import redirect
 from memi_engine import MemiConfig, create_app
 
 import memi_kr.providers  # noqa: F401  (import registers the providers)
+from memi_kr.descriptions import DESCRIPTIONS
 
 # --------------------------------------------------------------------------- #
 # Analytics — GoatCounter (privacy-friendly, no cookies).                      #
@@ -56,6 +57,7 @@ config = MemiConfig(
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
+    category_descriptions=DESCRIPTIONS,
     wikipedia_lang="en",
     favicon_color="#2a5caa",
     # Link-preview image for Slack, WhatsApp, etc. (1200×630, static/og.png).
