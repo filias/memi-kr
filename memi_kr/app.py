@@ -58,6 +58,8 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     category_descriptions=DESCRIPTIONS,
+    # IndexNow (Bing and others): public by design, served at /<key>.txt.
+    indexnow_key="1b0213ab077d4c96906655385846cb2a",
     wikipedia_lang="en",
     favicon_color="#2a5caa",
     # Link-preview image for Slack, WhatsApp, etc. (1200×630, static/og.png).
