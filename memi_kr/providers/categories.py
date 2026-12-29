@@ -9,52 +9,20 @@ and falls back to a search when the exact title has no lead image.
 import base64
 import re
 import unicodedata
-from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-import requests
 from memi_engine import CategoryProvider, images, register
 
 WIKIPEDIA_LANG = "en"
-_WIKI_UA = {"User-Agent": "memi-krakow (+https://kr.memi.click)"}
 
-
-@lru_cache(maxsize=1024)
 def wiki_image(query, lang=WIKIPEDIA_LANG):
-    """Resolve a name to its Wikipedia lead image + article URL, or ``None``."""
-    api = f"https://{lang}.wikipedia.org/w/api.php"
+    """Resolve a name to its Wikipedia lead image + article URL, or ``None``.
 
-    def fetch(extra):
-        params = {
-            "action": "query",
-            "format": "json",
-            "prop": "pageimages",
-            "piprop": "thumbnail",
-            "pithumbsize": 800,
-            "redirects": 1,
-            **extra,
-        }
-        try:
-            resp = requests.get(api, params=params, headers=_WIKI_UA, timeout=10)
-            pages = resp.json().get("query", {}).get("pages", {})
-        except Exception:
-            return None
-        for page in pages.values():
-            thumb = page.get("thumbnail", {}).get("source")
-            if thumb:
-                title = page.get("title", query)
-                slug = quote(title.replace(" ", "_"))
-                return {
-                    "name": title,
-                    "image": thumb,
-                    "url": f"https://{lang}.wikipedia.org/wiki/{slug}",
-                }
-        return None
-
-    return fetch({"titles": query}) or fetch(
-        {"generator": "search", "gsrsearch": query, "gsrlimit": 1}
-    )
+    The engine's lookup follows redirects and falls back to a search, and goes
+    through its shared cache and its pause when Wikimedia asks us to slow down.
+    """
+    return images.find_wikipedia_image(query, lang)
 
 
 class WikiImages:
