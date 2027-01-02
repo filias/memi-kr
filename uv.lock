@@ -299,7 +299,7 @@ wheels = [
 
 [[package]]
 name = "memi-engine"
-version = "0.20.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flask" },
@@ -307,9 +307,9 @@ dependencies = [
     { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f0/a4/2c8005b65dd4638d356c788d33dceadf9381038187b5b352434a3a45d6d0/memi_engine-0.20.0.tar.gz", hash = "sha256:f5f3b3d5a44f285fc4cec8a0b71b378a5ec78beb22051179e785f41753002f00", size = 202228, upload-time = "2027-01-02T09:01:50.072Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7d/a1/a85bbf8e5e37e7ed6d8a92779f55b2a18714bcb9b89705e18f8bd6bf66ac/memi_engine-0.20.1.tar.gz", hash = "sha256:5d6f350fcf0ef1d4b586963ff1f6f0a7a5a3bbc1c26c3f182c4bb66f350e4cb9", size = 202225, upload-time = "2027-01-02T15:51:37.359Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5d/dd/442c3e5e92e340fa794c40260f804c3d7716cd4cdf57ebe9e29aa2200d2e/memi_engine-0.20.0-py3-none-any.whl", hash = "sha256:d2a8c8c072acd5bf219fd30083fbd5b77a3388a35975f9bab284e583f5fa5877", size = 208913, upload-time = "2027-01-02T09:01:52.406Z" },
+    { url = "https://files.pythonhosted.org/packages/72/af/6aee30bb7a8a78de4eef2fcd186a8b8f5a8904e00d29ba7ecdf4777fd62d/memi_engine-0.20.1-py3-none-any.whl", hash = "sha256:e57b4d17d1dfbc6883a02b159187237946ede0a09e38e0e8aa38808e4cfd4d39", size = 208917, upload-time = "2027-01-02T15:51:38.459Z" },
 ]
 
 [[package]]
@@ -331,7 +331,7 @@ dev = [
 requires-dist = [
     { name = "flask", specifier = ">=3.0" },
     { name = "gunicorn", specifier = ">=22" },
-    { name = "memi-engine", specifier = ">=0.20.0" },
+    { name = "memi-engine", specifier = ">=0.20.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
 ]
 provides-extras = ["dev"]
